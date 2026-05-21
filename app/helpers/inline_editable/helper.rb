@@ -30,7 +30,9 @@ module InlineEditable
         "inline-edit-url-value" => options[:url],
         "inline-edit-field-value" => attribute.to_s,
         "inline-edit-original-value" => value.to_s,
-        "inline-edit-model-name-value" => model_name
+        "inline-edit-model-name-value" => model_name,
+        "inline-edit-clear-zero-value" => options.fetch(:clear_zero, false),
+        "inline-edit-numeric-value" => numeric_value?(value)
       }
       
       attrs["inline-edit-field-type-value"] = as_type.to_s if as_type != :input
@@ -169,7 +171,17 @@ module InlineEditable
         }
       )
     end
-    
+
+    def numeric_value?(value)
+      return true if value.is_a?(Numeric)
+      return false if value.nil?
+
+      stripped_value = value.to_s.strip
+      return false if stripped_value.empty?
+
+      stripped_value.match?(/\A-?\d+(?:[.,]\d+)?\z/)
+    end
+
     def build_error_element
       content_tag(:div, "", 
         class: "inline-edit-error", 
