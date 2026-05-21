@@ -186,7 +186,7 @@ export function createInlineEditController(Controller) {
 
       const rawValue = String(this.inputTarget.value ?? "").trim();
       const normalized = rawValue.replace(/\s/g, "").replace(",", ".");
-      return /^0(?:\.0+)?$/.test(normalized);
+      return /^-?0+(?:\.0+)?$/.test(normalized);
     }
   };
 }
