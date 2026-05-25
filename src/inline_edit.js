@@ -8,6 +8,8 @@ export function createInlineEditController(Controller) {
       fieldType: { type: String, default: "input" },
       collection: { type: Array, default: [] },
       modelName: { type: String, default: "record" },
+      clearZero: { type: Boolean, default: false },
+      numeric: { type: Boolean, default: false },
     };
 
     showForm(event) {
@@ -21,6 +23,10 @@ export function createInlineEditController(Controller) {
       this.displayTarget.style.display = "none";
       this.formTarget.style.display = "block";
       this.inputTarget.focus();
+
+      if (this.shouldClearZero()) {
+        this.inputTarget.value = "";
+      }
     }
 
     hideForm() {
@@ -167,6 +173,20 @@ export function createInlineEditController(Controller) {
         this.showError(error);
         return false;
       }
+    }
+
+    shouldClearZero() {
+      if (!this.clearZeroValue) {
+        return false;
+      }
+
+      if (!this.numericValue || this.fieldTypeValue !== "input") {
+        return false;
+      }
+
+      const rawValue = String(this.inputTarget.value ?? "").trim();
+      const normalized = rawValue.replace(/\s/g, "").replace(",", ".");
+      return /^-?0+(?:\.0+)?$/.test(normalized);
     }
   };
 }

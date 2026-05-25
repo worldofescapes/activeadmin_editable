@@ -121,6 +121,14 @@ column :priority do |record|
 end
 ```
 
+### Clear zero for numeric input
+
+```ruby
+column :price do |record|
+  inline_edit(record, :price, clear_zero: true, url: "/api/products/#{record.id}")
+end
+```
+
 ## Field Types
 
 | Type | Description | Example |
@@ -136,6 +144,7 @@ end
 | `as` | Symbol | Field type (`:input`, `:select`, `:checkbox`) | `:input` |
 | `collection` | Array | Options for select field `[['Label', 'value'], ...]` | `nil` |
 | `css_class` | String | Additional CSS classes | `""` |
+| `clear_zero` | Boolean | Clear zero value on focus for numeric text inputs | `false` |
 
 ## Controller Requirements
 
